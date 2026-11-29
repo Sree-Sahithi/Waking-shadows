@@ -7,9 +7,9 @@
 
 ## About the Project
 
-Waking Shadows is an interactive motion-triggered light installation developed during the Vedanta Makeathon (Tattva 6).
+Waking Shadows is an interactive, motion-triggered light installation developed during the Vedanta Makeathon (Tattva 6).
 
-The project explores the philosophical concept that variations are perceived as objects. It translates this concept into an interactive hardware experience where motion and visual changes trigger responses through an integrated electronic system.
+The project explores the philosophical concept that variations are perceived as objects. It translates this idea into an interactive hardware experience where motion and visual changes trigger responses through an integrated electronic system.
 
 The prototype combines PIR motion sensors, an ultrasonic sensor, a HuskyLens AI Vision Camera and an ESP32-H2 microcontroller with multiple output devices to create an interactive installation.
 
@@ -18,58 +18,36 @@ The prototype combines PIR motion sensors, an ultrasonic sensor, a HuskyLens AI 
 - Translate a philosophical concept into an interactive hardware installation.
 - Explore motion detection and AI-based visual recognition.
 - Integrate multiple sensors and electronic output devices.
-- Develop real-time visual and audio feedback.
+- Develop interactive visual and audio feedback.
 - Gain practical experience in embedded systems, circuit design and hardware interfacing.
 
 ## Hardware Components
 
 ### Input Devices
 - 2 × PIR Motion Sensors
-- 1 × Ultrasonic Sensor
+- 1 × HC-SR04 Ultrasonic Sensor
 - 1 × HuskyLens AI Vision Camera
 
 ### Processing Unit
 - ESP32-H2 Microcontroller
 
 ### Output Devices
-- 2 × Servo Motors
-- 16-LED NeoPixel Ring
+- 2 × Micro Servo Motors
+- 16-LED WS2812B NeoPixel Ring
 - Active Buzzer
 - 7-Pin SPI OLED Display
 
 ### Power Supply
-- 5V Power Supply
+- External 5V Power Supply
 - Common Ground (GND)
-
-## AI Vision Capabilities
-
-The project incorporates the HuskyLens AI Vision Camera, which provides visual recognition capabilities:
-
-- **Face Recognition:** Detecting and recognizing trained faces.
-- **Object Recognition:** Identifying objects within the camera's field of view.
-- **Object Tracking:** Tracking the movement of detected objects.
-- **Color Recognition:** Identifying different colors.
-
-The HuskyLens communicates with the ESP32-H2 through a UART interface.
-
-## Working Principle
-
-1. **Motion Detection:** Two PIR sensors detect movement in the surrounding environment.
-2. **Distance Measurement:** The ultrasonic sensor measures the distance to nearby objects.
-3. **AI Vision Processing:** The HuskyLens camera performs visual recognition, including face, object and color recognition, along with object tracking.
-4. **Signal Processing:** The ESP32-H2 receives and processes the sensor inputs.
-5. **Mechanical Response:** Two servo motors provide controlled mechanical movement.
-6. **Visual Feedback:** The 16-LED NeoPixel ring responds through lighting effects.
-7. **Display Output:** The OLED display provides visual information.
-8. **Audio Feedback:** The active buzzer provides audible indications.
 
 ## System Architecture
 
 The system follows an Input → Processing → Output architecture.
 
 ### Input Layer
-- Left PIR Sensor
-- Right PIR Sensor
+- Left PIR Motion Sensor
+- Right PIR Motion Sensor
 - Ultrasonic Sensor
 - HuskyLens AI Vision Camera
 
@@ -81,11 +59,54 @@ The system follows an Input → Processing → Output architecture.
 - Servo Motor 2
 - 16-LED NeoPixel Ring
 - Active Buzzer
-- 7-Pin SPI OLED Display
+- SPI OLED Display
 
-### Power Layer
-- 5V Power Supply
-- Common Ground (GND)
+### System Block Diagram
+
+The following diagram illustrates the overall system architecture, including the input sensors, microcontroller and output devices.
+
+![Waking Shadows System Block Diagram](system-block-diagram.png)
+
+## Circuit Diagram and Hardware Connections
+
+The circuit diagram illustrates the interfacing of the ESP32-H2 microcontroller with the input sensors and output devices.
+
+It includes connections for:
+- PIR motion sensors
+- HC-SR04 ultrasonic sensor
+- HuskyLens AI Vision Camera
+- Micro servo motors
+- NeoPixel LED ring
+- Active buzzer
+- SPI OLED display
+
+The system uses an external 5V power supply with a common ground connection.
+
+![Waking Shadows Circuit Diagram](waking-shadows-circuit-diagram.png)
+
+## AI Vision Integration
+
+The project incorporates the HuskyLens AI Vision Camera, which supports various visual recognition functions:
+
+- Face Recognition
+- Object Recognition
+- Object Tracking
+- Color Recognition
+
+The HuskyLens communicates with the ESP32-H2 through UART serial communication.
+
+The project firmware also includes communication with the HuskyLens to retrieve detection-count information.
+
+## Working Principle
+
+1. **Motion Detection:** Two PIR sensors detect movement in the surrounding environment.
+2. **Distance Measurement:** The HC-SR04 ultrasonic sensor measures the distance to nearby objects.
+3. **AI Vision Processing:** The HuskyLens provides visual recognition capabilities and communicates with the microcontroller.
+4. **Signal Processing:** The ESP32-H2 processes the sensor inputs and determines the corresponding responses.
+5. **Mechanical Response:** Two servo motors move smoothly towards their target positions based on detected motion.
+6. **Visual Feedback:** The NeoPixel ring displays different lighting patterns depending on the motion detected.
+7. **Display Output:** The OLED displays sensor states, servo angles, detection count and distance information.
+8. **Audio Feedback:** The active buzzer provides an audible indication during motion detection.
 
 ## GPIO Pin Configuration
 
@@ -106,6 +127,40 @@ The system follows an Input → Processing → Output architecture.
 | OLED DC | GPIO 25 |
 | OLED Reset | GPIO 22 |
 
+## Software and Implementation
+
+The firmware was developed using Arduino IDE and C++ for the ESP32-H2 microcontroller.
+
+### Key Implementations
+
+- Dual PIR-based motion detection.
+- Ultrasonic distance measurement.
+- HuskyLens UART communication.
+- PWM-based servo motor control.
+- Smooth servo movement using angle interpolation.
+- Motion-responsive NeoPixel LED patterns.
+- OLED-based system status monitoring.
+- Buzzer-based audio feedback.
+- Motion hold mechanism with a 2-second delay.
+
+### Libraries Used
+
+- Arduino.h
+- Adafruit_NeoPixel.h
+- Adafruit_SSD1306.h
+
+## Source Code
+
+The complete project firmware is available in the repository.
+
+**[View ESP32-H2 Source Code](Source-Code/waking_shadows.ino)**
+
+## Project Gallery
+
+### Working Hardware Prototype
+
+![Waking Shadows Prototype](waking-shadows-prototype.jpg)
+
 ## My Contributions
 
 As a member of Team Niirvikara, my contributions included:
@@ -115,26 +170,6 @@ As a member of Team Niirvikara, my contributions included:
 - Contributed to hardware testing, troubleshooting and debugging.
 - Assisted in developing, debugging and integrating AI-assisted embedded code.
 - Collaborated in the physical construction and successful demonstration of the prototype.
-
-## Technologies & Concepts
-
-- Embedded Systems
-- ESP32-H2 Microcontroller
-- PIR Motion Sensors
-- Ultrasonic Sensors
-- HuskyLens AI Vision Sensor
-- Face and Object Recognition
-- Object Tracking and Color Detection
-- Servo Motor Interfacing
-- NeoPixel LED Interfacing
-- SPI OLED Display
-- UART Communication
-- Circuit Design and Hardware Debugging
-- AI-Assisted Code Development
-
-## Project Gallery
-
-Project photographs, hardware setup and circuit connections will be added here.
 
 ## Achievement
 
